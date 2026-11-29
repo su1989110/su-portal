@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>週報第1期圖卡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm educator; few words per card, picture does the talking
+   IDEA a printed set of IG cards laid out on a blush table, one per news item
+   PICTURE every card carries one large drawn infographic: chart, skin cross-section, timeline
+   COLOUR blush #f6e3de, rosewood #8c3b4a, champagne #c9a46a, cocoa #3b1d24, cream #fbefeb (B 方案)
+   TYPE LXGW WenKai TC titles + Noto Sans TC text
+   LAYOUT intro band; 3-column grid of 4:5 cards; 2 then 1 column on narrow screens */
+:root{color-scheme:light dark;--bg:light-dark(#f6e3de,#24151a);--ink:light-dark(#3b1d24,#f6e3de);--mute:light-dark(#7a5058,#d6b3b8);--panel:light-dark(#fbefeb,#2f1c22);--line:light-dark(#e6c5bd,#4a2e36);--rose:#8c3b4a;--blush:#f6e3de;--gold:#c9a46a;--deep:#3b1d24;--cream:#fbefeb;--pink:#f1cfc6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,46px)/1.1 "LXGW WenKai TC",serif;margin:0;text-wrap:balance}
+.sub{color:var(--mute);margin:10px 0 0;max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,30px)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.card{container-type:inline-size;position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:6px;box-shadow:0 8px 24px rgba(59,29,36,.18)}
+.in{position:absolute;inset:0;padding:6.5cqw;display:flex;flex-direction:column}
+.mark{display:flex;align-items:center;justify-content:space-between;font:700 3.8cqw/1.2 "LXGW WenKai TC",serif}
+.mark>span{display:flex;align-items:center;gap:2.2cqw}
+.mono{width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;font:700 3.2cqw/1 "LXGW WenKai TC",serif;flex:none}
+.pg{font:400 3.2cqw "Noto Sans TC",sans-serif;opacity:.75}
+.pill{align-self:flex-start;border-radius:99px;padding:.8cqw 3.4cqw;font:700 3.4cqw/1.4 "Noto Sans TC",sans-serif;margin-top:5cqw}
+.ttl{font:700 7.6cqw/1.2 "LXGW WenKai TC",serif;margin:2.4cqw 0 0;text-wrap:balance}
+.txt{font:400 3.7cqw/1.55 "Noto Sans TC",sans-serif;margin:2cqw 0 0}
+.src{font:400 2.7cqw/1.35 "Noto Sans TC",sans-serif;opacity:.7;margin:0}
+.pic{flex:1;position:relative;margin:3cqw 0 2.5cqw}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.svgt{font-family:"Noto Sans TC",sans-serif}
+.svgh{font-family:"LXGW WenKai TC",serif;font-weight:700}
+.light{background:var(--cream);color:var(--deep)}.light .mono{background:var(--rose);color:var(--cream)}.light .mark{color:var(--rose)}.light .pill{background:var(--rose);color:var(--cream)}
+.blush{background:var(--blush);color:var(--deep)}.blush .mono{background:var(--deep);color:var(--blush)}.blush .pill{background:var(--rose);color:var(--cream)}
+.rose{background:var(--rose);color:var(--cream)}.rose .mono{background:var(--cream);color:var(--rose)}.rose .pill{background:var(--cream);color:var(--rose)}
+.deep{background:var(--deep);color:var(--cream)}.deep .mono{background:var(--gold);color:var(--deep)}.deep .pill{background:var(--gold);color:var(--deep)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.notes div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.notes h2{margin:0 0 6px;font:700 18px/1.3 "LXGW WenKai TC",serif}
+.notes p{margin:0;font-size:15px}
+@media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
+.brand{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:18px}
+.brand label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.brand input{font:16px "Noto Sans TC",sans-serif;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-width:15em}
+.brand input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.beam{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>中日韓醫美週報 第 1 期：圖解圖卡</h1>
+<p class="sub">9 張 IG 圖卡（4:5，可截圖成 1080×1350），每張一則新聞配一張圖解，文字壓到最少。詳細說明、話術與來源看 <a href="https://claude.ai/artifact/Qy8v3srRYwyZ8CekgDX8Wz" style="color:var(--rose)">文字版週報</a>。圖卡上不放療程前後對比照。</p>
+<div class="brand"><label for="bn">品牌名稱（定案後改這裡，全部圖卡一起換）<input id="bn" value="SU. 本真美學"></label></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="grid" id="grid"></div>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="notes">
+<div><h2>怎麼發</h2><p>依序 1 到 9 張做成一篇輪播。caption 和 hashtag 用文字版週報的「建議貼文文案」。</p></div>
+<div><h2>怎麼教</h2><p>晨會時一張圖講一分鐘：先問諮詢師「這張圖在說什麼」，再對照文字版的「諮詢師應用」。</p></div>
+<div><h2>數字來源</h2><p>韓國保健福祉部、Seoul Economic Daily、36Kr、TBS／WOL、日本醫療法修正（2026/10/1 施行）。完整連結在文字版。</p></div>
+</div>
+</div></section>
+
+<script>
+{
+const R='#8c3b4a',G='#c9a46a',D='#3b1d24',C='#fbefeb',P='#f1cfc6',B='#f6e3de';
+const t=(x,y,s,txt,o='')=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${txt}</text>`;
+
+/* 1 cover: three linked circles */
+const cover=`<svg viewBox="0 0 300 200" aria-hidden="true">
+<path d="M70 120 Q150 30 230 120" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M70 120 Q150 190 230 120" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="4 5"/>
+${[[70,120,'中',R,C],[150,78,'日',D,C],[230,120,'韓',G,D]].map(([x,y,l,f,c])=>`<circle cx="${x}" cy="${y+4}" r="34" fill="${D}" opacity=".12"/><circle cx="${x}" cy="${y}" r="34" fill="${f}"/><circle cx="${x-10}" cy="${y-12}" r="9" fill="#fff" opacity=".18"/>${t(x,y+11,30,l,`class="svgh" text-anchor="middle" fill="${c}"`)}`).join('')}
+${t(150,182,13,'皮膚 · 微整 · 整形外科',`class="svgt" text-anchor="middle" fill="${R}"`)}
+</svg>`;
+
+/* 2 donut 62.9% */
+const arc=(p,r)=>{const a=p*2*Math.PI-Math.PI/2,x=150+r*Math.cos(a),y=112+r*Math.sin(a);return `M150 ${112-r} A${r} ${r} 0 ${p>.5?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}`};
+const donut=`<svg viewBox="0 0 300 200" aria-hidden="true">
+<circle cx="150" cy="112" r="64" fill="none" stroke="${P}" stroke-width="26"/>
+<path d="${arc(.629,64)}" fill="none" stroke="${R}" stroke-width="26"/>
+<path d="${arc(.112,64)}" fill="none" stroke="${G}" stroke-width="26" transform="rotate(${.629*360} 150 112)"/>
+${t(150,114,30,'62.9%',`class="svgh" text-anchor="middle" fill="${R}"`)}
+${t(150,134,13,'皮膚科',`class="svgt" text-anchor="middle" fill="${D}"`)}
+${t(12,24,12,'■ 皮膚科 131 萬',`class="svgt" fill="${R}"`)}
+${t(12,42,12,'■ 整形外科 23 萬',`class="svgt" fill="#9a7a40"`)}
+${t(288,24,12,'2025 外國患者',`class="svgt" text-anchor="end" fill="${D}"`)}
+${t(288,44,18,'201 萬人',`class="svgh" text-anchor="end" fill="${D}"`)}
+</svg>`;
+
+/* 3 skin cross-section with laser micro-channels */
+const chans=[60,105,150,195,240];
+const skin=`<svg viewBox="0 0 300 200" aria-hidden="true">
+<rect x="10" y="70" width="280" height="22" rx="4" fill="#e8b9ad"/>
+<rect x="10" y="92" width="280" height="56" fill="#f3d3c9"/>
+<rect x="10" y="148" width="280" height="40" rx="4" fill="#fbe7df"/>
+${t(286,85,10,'表皮',`class="svgt" text-anchor="end" fill="${D}"`)}${t(286,125,10,'真皮',`class="svgt" text-anchor="end" fill="${D}"`)}${t(286,172,10,'皮下',`class="svgt" text-anchor="end" fill="${D}" opacity=".7"`)}
+${chans.map(x=>`<rect class="beam" x="${x-3}" y="8" width="6" height="58" rx="3" fill="${R}" opacity=".85"/><path d="M${x-4} 70 L${x} 112 L${x+4} 70Z" fill="${C}" stroke="${R}" stroke-width="1"/>${[0,1,2].map(i=>`<circle cx="${x+(i-1)*9}" cy="${100+i*6}" r="3.4" fill="${G}"/>`).join('')}`).join('')}
+${t(12,20,11,'2940nm 雷射',`class="svgt" fill="${R}"`)}
+${t(150,198,10,'● 金點＝PDRN、玻尿酸、PLLA 等成分',`class="svgt" text-anchor="middle" fill="#9a7a40"`)}
+</svg>`;
+
+/* 4 magnifier over vials */
+const ecm=`<svg viewBox="0 0 300 200" aria-hidden="true">
+${[40,82,124,166].map((x,i)=>`<rect x="${x}" y="78" width="30" height="74" rx="6" fill="${i==1?R:C}" stroke="${D}" stroke-width="1.5" opacity="${i==1?1:.9}"/><rect x="${x+4}" y="68" width="22" height="12" rx="2" fill="${G}"/><rect x="${x+5}" y="112" width="20" height="30" rx="3" fill="${i==1?C:P}" opacity=".8"/>`).join('')}
+<circle cx="215" cy="98" r="46" fill="#fff" fill-opacity=".35" stroke="${D}" stroke-width="7"/>
+<rect x="246" y="134" width="14" height="48" rx="7" fill="${D}" transform="rotate(-40 253 158)"/>
+${t(215,94,22,'約100項',`class="svgh" text-anchor="middle" fill="${R}"`)}
+${t(215,114,11,'未取得產品核准',`class="svgt" text-anchor="middle" fill="${D}"`)}
+${t(20,180,12,'約 20 家公司 · 政策研究年底出爐',`class="svgt" fill="${D}"`)}
+</svg>`;
+
+/* 5 neck silhouette with lines */
+const neck=`<svg viewBox="0 0 300 200" aria-hidden="true">
+<path d="M95 0 C95 40 100 60 104 80 C108 110 104 150 70 200 L230 200 C196 150 192 110 196 80 C200 60 205 40 205 0Z" fill="#efc9bd"/>
+<path d="M104 80 C108 110 104 150 70 200 L90 200 C118 150 120 110 116 80Z" fill="${D}" opacity=".08"/>
+${[70,96,122].map(y=>`<path d="M112 ${y} Q150 ${y+10} 188 ${y}" fill="none" stroke="${R}" stroke-width="2.4" stroke-linecap="round"/>`).join('')}
+<g transform="rotate(-28 250 60)"><rect x="210" y="52" width="70" height="16" rx="4" fill="${C}" stroke="${D}" stroke-width="1.5"/><rect x="214" y="55" width="36" height="10" fill="${G}" opacity=".7"/><rect x="280" y="57" width="12" height="6" fill="${D}"/><line x1="210" y1="60" x2="182" y2="60" stroke="${D}" stroke-width="1.5"/></g>
+${t(12,190,12,'真皮內注射 · 中重度頸部橫紋',`class="svgt" fill="${D}"`)}
+</svg>`;
+
+/* 6 profit bars */
+const prof=[['華熙生物',5.62],['愛美客',-34.92],['昊海生科',-46.28]];
+const bars=`<svg viewBox="0 0 300 200" aria-hidden="true">
+${t(10,16,11,'2026 Q3 歸母淨利年增率',`class="svgt" fill="${D}"`)}
+<line x1="210" y1="28" x2="210" y2="146" stroke="${D}" stroke-width="1.2"/>
+${prof.map(([n,v],i)=>{const y=36+i*38,w=Math.abs(v)*2;return `${t(10,y+17,13,n,`class="svgt" fill="${D}"`)}<rect x="${v<0?210-w:210}" y="${y}" width="${w}" height="24" rx="4" fill="${v<0?R:G}"/>${t(v<0?210-w-4:210+w+4,y+17,12,(v>0?'+':'')+v+'%',`class="svgt" font-weight="700" text-anchor="${v<0?'end':'start'}" fill="${v<0?R:'#9a7a40'}"`)}`}).join('')}
+<rect x="10" y="160" width="280" height="34" rx="8" fill="${C}"/>
+${t(150,182,13,'一年核准 46 項三類注射器械',`class="svgt" font-weight="700" text-anchor="middle" fill="${R}"`)}
+</svg>`;
+
+/* 7 complaints columns */
+const cmp=[['2023',6281],['2024',10744],['2025',7944]];
+const cols=`<svg viewBox="0 0 300 200" aria-hidden="true">
+${t(10,16,11,'美容醫療消費諮詢件數（年度）',`class="svgt" fill="${C}"`)}
+<line x1="20" y1="170" x2="280" y2="170" stroke="${C}" stroke-opacity=".5"/>
+${cmp.map(([y,v],i)=>{const h=v/10744*120,x=40+i*84;return `<rect x="${x}" y="${170-h}" width="52" height="${h}" rx="5" fill="${i==1?G:C}" opacity="${i==1?1:.8}"/>${t(x+26,164-h,13,v.toLocaleString(),`class="svgt" font-weight="700" text-anchor="middle" fill="${i==1?G:C}"`)}${t(x+26,188,12,y,`class="svgt" text-anchor="middle" fill="${C}"`)}`}).join('')}
+${t(10,34,11,'2024 年度比前一年 +71%',`class="svgt" fill="${G}"`)}
+</svg>`;
+
+/* 8 timeline */
+const tl=[['2024/11','政府報告點名','無照諮詢師決定療程'],['2025/08','厚勞省指引','無照者決定療程恐違法'],['2025/12','厚勞省通知','年度報告制度細節'],['2026/10/1','新規施行','診所每年向縣府報告']];
+const line=`<svg viewBox="0 0 300 200" aria-hidden="true">
+<line x1="36" y1="14" x2="36" y2="186" stroke="${R}" stroke-width="2"/>
+${tl.map(([d,a,b],i)=>{const y=24+i*48,last=i==3;return `<circle cx="36" cy="${y}" r="${last?9:6}" fill="${last?R:C}" stroke="${R}" stroke-width="2"/>${t(54,y+4,12,d,`class="svgt" font-weight="700" fill="${R}"`)}${t(128,y+4,12,a,`class="svgt" font-weight="700" fill="${D}"`)}${t(128,y+21,11,b,`class="svgt" fill="${D}" opacity=".8"`)}`}).join('')}
+</svg>`;
+
+/* 9 end */
+const end=`<svg viewBox="0 0 300 200" aria-hidden="true">
+<circle cx="150" cy="96" r="70" fill="#a24d5d"/><circle cx="150" cy="96" r="48" fill="none" stroke="${G}" stroke-width="1.5" stroke-dasharray="3 5"/>
+${[['安全',150,40],['透明',96,128],['回訪',204,128]].map(([w,x,y])=>`<circle cx="${x}" cy="${y}" r="24" fill="${C}"/>${t(x,y+6,16,w,`class="svgh" text-anchor="middle" fill="${R}"`)}`).join('')}
+${t(150,192,12,'2026 年底的三個關鍵字',`class="svgt" text-anchor="middle" fill="${C}"`)}
+</svg>`;
+
+const cards=[
+ {c:'light',pill:'',h:'這週，<br>亞洲醫美發生什麼？',p:'5 則新聞 · 9 張圖看懂',svg:cover,s:'中日韓醫美週報 · 第 1 期 · 2026.11.23–11.29',cap:'封面'},
+ {c:'blush',pill:'韓國 · 皮膚',h:'赴韓醫美客，<br>6 成是為了皮膚科',p:'輕療程、多次回訪，取代一次大手術。',svg:donut,s:'資料：韓國保健福祉部（2025）、Seoul Economic Daily 2026/11/19',cap:'韓國外國患者科別'},
+ {c:'light',pill:'韓國 · 皮膚',h:'不用針，<br>用雷射把成分「導進去」',p:'LA·INJET 取得韓國 MFDS 許可：雷射打出微通道，幫助 skin booster 吸收。',svg:skin,s:'資料：THE BIO，2026/11/6 公告',cap:'雷射導入原理'},
+ {c:'blush',pill:'韓國 · 皮膚',h:'人體組織來源的<br>skin booster 被盯上了',p:'選 booster 前先問：成分從哪來？有沒有核准？',svg:ecm,s:'資料：韓國國會稽查 2026/10/13（Korea Invest Insights 整理）',cap:'ECM 產品監管'},
+ {c:'light',pill:'中國 · 微整',h:'中國首支<br>頸紋玻尿酸類產品核准',p:'四環醫藥「玻尿酸鈉複合溶液」取得 NMPA 三類證。',svg:neck,s:'資料：TipRanks，2026/11/24',cap:'頸紋注射'},
+ {c:'blush',pill:'中國 · 微整',h:'產品越來越多，<br>價格戰越打越兇',p:'低價難留客，諮詢師的價值在療程規劃與回訪。',svg:bars,s:'資料：36Kr，2026/11/6',cap:'中國上市公司獲利'},
+ {c:'deep',pill:'日本 · 整形外科',h:'名古屋破獲<br>公寓裡的無照整形',p:'選診所三步：查醫療機構登記、查醫師執照、拒絕來路不明的低價。',svg:cols,s:'資料：TBS／WOL 2026/11/25、日本國民生活中心',cap:'日本消費諮詢件數'},
+ {c:'light',pill:'日本 · 法規',h:'診所每年要報告，<br>療程只能醫師決定',p:'諮詢師負責說明、陪伴、整理需求；療程與劑量由醫師決定。',svg:line,s:'資料：日本醫療法第 6 條之 12 之 2、厚勞省通知',cap:'日本美容醫療新規時間線'},
+ {c:'rose',pill:'',h:'懂你的肌膚，<br>也懂你的在意。',p:'收藏這篇，下週日晚上見。想看哪個療程的圖解？留言告訴我。',svg:end,s:'本內容為教育資訊，不構成醫療建議',cap:'結尾'}];
+
+document.getElementById('grid').innerHTML=cards.map((x,i)=>`<div><div class="card ${x.c}"><div class="in">
+<div class="mark"><span><span class="mono">SU</span><span data-brand>SU. 本真美學</span></span><span class="pg">${i+1} / 9</span></div>
+${x.pill?`<span class="pill">${x.pill}</span>`:'<div style="height:5cqw"></div>'}
+<p class="ttl">${x.h}</p>
+<div class="pic">${x.svg}</div>
+<p class="txt" style="margin:0 0 2.4cqw">${x.p}</p>
+<p class="src">${x.s}</p>
+</div></div><div class="cap">${i+1}. ${x.cap}</div></div>`).join('');
+
+const bn=document.getElementById('bn');
+const apply=()=>{const v=bn.value.trim()||'SU. 本真美學';document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=v);try{localStorage.setItem('su-weekly-brand-v2',bn.value)}catch(e){}};
+try{const s=localStorage.getItem('su-weekly-brand-v2');if(s)bn.value=s}catch(e){}
+bn.addEventListener('input',apply);apply();
+}
+</script>
+</body>
+</html>
