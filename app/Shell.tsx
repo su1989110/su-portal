@@ -1,11 +1,12 @@
 import Link from "next/link";
+import Logo from "./Logo";
 import { logout } from "./actions";
 
-export default function Shell({ isAdmin, name, children }: { isAdmin: boolean; name: string; children: React.ReactNode }) {
+export default function Shell({ isAdmin, name, children, bare }: { isAdmin: boolean; name: string; children: React.ReactNode; bare?: boolean }) {
   return (
     <>
       <header className="top">
-        <Link href="/" className="brand">SU<b>.</b> 本真美學</Link>
+        <Link href="/" aria-label="回學習首頁" style={{ textDecoration: "none" }}><Logo /></Link>
         <nav>
           <Link href="/">學習首頁</Link>
           {isAdmin && <Link href="/admin">諮詢師審核</Link>}
@@ -13,7 +14,8 @@ export default function Shell({ isAdmin, name, children }: { isAdmin: boolean; n
           <form action={logout}><button className="linkbtn">登出</button></form>
         </nav>
       </header>
-      <main className="main">{children}</main>
+      {bare ? children : <main className="band"><div className="wrap">{children}</div></main>}
+      <footer className="band"><div className="wrap">SU. 本真美學　內部教育訓練使用　照片為 AI 生成形象照，不代表療效</div></footer>
     </>
   );
 }

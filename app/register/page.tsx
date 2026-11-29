@@ -1,14 +1,10 @@
 import RegisterForm from "./RegisterForm";
+import AuthLayout from "../AuthLayout";
 
 export default function RegisterPage() {
   return (
-    <div className="auth-wrap">
-      <div className="auth-card">
-        <p className="brand">SU<b>.</b> 本真美學</p>
-        <p className="tag">諮詢師註冊</p>
-        <div className="divider" />
-        <RegisterForm />
-      </div>
-    </div>
+    <AuthLayout tag="CONSULTANT ACADEMY" title="諮詢師註冊" lead="送出後由訓練主管審核，開通後即可閱讀教材。">
+      <RegisterForm />
+    </AuthLayout>
   );
 }

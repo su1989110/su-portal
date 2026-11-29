@@ -17,15 +17,14 @@ export default async function AdminPage() {
   ];
   return (
     <Shell isAdmin name={me.profile.name}>
-      <section className="hero">
-        <h1>諮詢師審核</h1>
-        <p>新註冊的諮詢師會出現在「待審核」，按「開通」後對方即可登入觀看教材。</p>
-      </section>
+      <div className="k">ADMIN</div>
+      <h1 style={{ fontSize: 30, marginTop: 4 }}>諮詢師審核</h1>
+      <p className="note">新註冊的諮詢師會出現在「待審核」，按「開通」後對方即可登入觀看教材。</p>
       {groups.map((g) => (
         <div key={g.title}>
           <h3 className="sec">{g.title}（{g.list.length}）</h3>
           {g.list.length === 0 ? <p className="empty">目前沒有</p> : (
-            <table>
+            <div className="tbl"><table>
               <thead><tr><th>姓名</th><th>Email</th><th>手機</th><th>單位</th><th>註冊日期</th><th>狀態</th><th></th></tr></thead>
               <tbody>
                 {g.list.map((r) => (
@@ -51,7 +50,7 @@ export default async function AdminPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
       ))}
