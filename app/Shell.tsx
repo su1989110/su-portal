@@ -8,8 +8,11 @@ export default function Shell({ isAdmin, name, children, bare }: { isAdmin: bool
       <header className="top">
         <Link href="/" aria-label="回學習首頁" style={{ textDecoration: "none" }}><Logo /></Link>
         <nav>
-          <Link href="/">學習首頁</Link>
+          <Link href="/">首頁</Link>
+          <Link href="/prices">院所價格</Link>
           {isAdmin && <Link href="/admin">諮詢師審核</Link>}
+          {isAdmin && <Link href="/admin/scores">成績總表</Link>}
+          {isAdmin && <Link href="/admin/prices">價格表更新</Link>}
           <span>{name}</span>
           <form action={logout}><button className="linkbtn">登出</button></form>
         </nav>

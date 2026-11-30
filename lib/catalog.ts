@@ -8,6 +8,7 @@ export type Section = {
   img: string;
   pos: string; // 照片對焦位置
   dark?: boolean;
+  course?: string; // 對應 lib/courses.ts 的課程
   items: Item[];
 };
 
@@ -19,7 +20,8 @@ export const books: Section[] = [
     subtitle: "構造、屏障與保養基礎",
     img: "/img/skin-glow.jpg",
     pos: "50% 25%",
-    items: [{ slug: "skin-01", title: "課程大綱與第一單元：皮膚結構與功能" }],
+    course: "skin",
+    items: [],
   },
   {
     key: "micro",
@@ -28,7 +30,8 @@ export const books: Section[] = [
     subtitle: "表情肌解剖與注射學理",
     img: "/img/contour.jpg",
     pos: "55% 25%",
-    items: [{ slug: "micro-01", title: "課程大綱與第一單元：表情肌解剖與注射學理" }],
+    course: "micro",
+    items: [],
   },
   {
     key: "surgery",

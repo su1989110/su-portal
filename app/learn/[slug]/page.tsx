@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Shell from "../../Shell";
 import { requireApproved } from "@/lib/guard";
 import { findItem } from "@/lib/catalog";
 
 export default async function LearnPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  // 舊網址轉到新的課程頁
+  if (slug === "skin-01") redirect("/course/skin/intro");
+  if (slug === "micro-01") redirect("/course/micro/intro");
   const { profile } = await requireApproved();
   const found = findItem(slug);
   if (!found) notFound();
