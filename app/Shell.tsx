@@ -10,6 +10,7 @@ export default function Shell({ isAdmin, name, children, bare }: { isAdmin: bool
         <nav>
           <Link href="/">首頁</Link>
           <Link href="/prices">院所價格</Link>
+          <Link href="/assistant">AI 助教</Link>
           {isAdmin && <Link href="/admin">諮詢師審核</Link>}
           {isAdmin && <Link href="/admin/scores">成績總表</Link>}
           {isAdmin && <Link href="/admin/prices">價格表更新</Link>}

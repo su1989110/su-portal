@@ -21,6 +21,7 @@ export default async function Home() {
             <a href="#training"><span>01</span>教育訓練</a>
             <a href="#prices"><span>02</span>配合院所價格</a>
             <a href="#news"><span>03</span>中日韓醫美最新資訊</a>
+            <a href="/assistant"><span>AI</span>AI 助教：問教材、練諮詢對答</a>
           </nav>
         </div>
         <div className="ph"><img src="/img/profile.jpg" alt="素顏側臉形象照" /></div>
