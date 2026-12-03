@@ -16,7 +16,7 @@ export default async function LearnPage({ params }: { params: Promise<{ slug: st
     <Shell isAdmin={profile.role === "admin"} name={profile.name}>
       <div className="reader-head">
         <h1>{found.title}</h1>
-        <Link href="/">← 回學習首頁</Link>
+        <Link href="/news">← 回最新消息</Link>
       </div>
       <iframe className="reader" src={`/view/${slug}`} title={found.title} />
     </Shell>

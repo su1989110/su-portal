@@ -104,7 +104,7 @@ export default function Chat({ scenarios }: { scenarios: Scenario[] }) {
         )}
         {msgs.map((m, i) => (
           <div key={i} className={`ai-msg ${m.role}${m.error ? " err" : ""}${m.feedback ? " fb" : ""}`}>
-            <div className="who">{m.role === "user" ? (mode === "practice" ? "你（諮詢師）" : "你") : m.feedback ? "講師回饋" : mode === "practice" ? "客人" : "AI 助教"}</div>
+            <div className="who">{m.role === "user" ? (mode === "practice" ? "你（諮詢師）" : "你") : m.feedback ? "講師回饋" : mode === "practice" ? "客人" : "Sumi助教"}</div>
             {m.content ? <div className="body" dangerouslySetInnerHTML={{ __html: md(m.content) }} /> : <div className="body typing">思考中…</div>}
             {!!m.sources?.length && (
               <ol className="ai-src">{m.sources.map((s, j) => <li key={j}><Link href={s.href}>{s.label}</Link></li>)}</ol>

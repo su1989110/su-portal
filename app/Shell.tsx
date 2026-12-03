@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { logout } from "./actions";
+import { SECRETARY_NAME } from "@/lib/sitemap";
 
 export default function Shell({ isAdmin, name, children, bare }: { isAdmin: boolean; name: string; children: React.ReactNode; bare?: boolean }) {
   return (
@@ -9,8 +10,9 @@ export default function Shell({ isAdmin, name, children, bare }: { isAdmin: bool
         <Link href="/" aria-label="回學習首頁" style={{ textDecoration: "none" }}><Logo /></Link>
         <nav>
           <Link href="/">首頁</Link>
-          <Link href="/prices">院所價格</Link>
-          <Link href="/assistant">AI 助教</Link>
+          <Link href="/secretary">{SECRETARY_NAME}</Link>
+          <Link href="/training">教育訓練</Link>
+          <Link href="/news">最新消息</Link>
           {isAdmin && <Link href="/admin">諮詢師審核</Link>}
           {isAdmin && <Link href="/admin/scores">成績總表</Link>}
           {isAdmin && <Link href="/admin/prices">價格表更新</Link>}

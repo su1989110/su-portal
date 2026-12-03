@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   if (!me || !p || (p.status !== "approved" && p.role !== "admin")) return fail("請先登入並通過審核。", 401);
 
   const key = process.env.OPENAI_API_KEY;
-  if (!key) return fail("AI 助教還沒啟用：管理者需要先在 Vercel 設定 OPENAI_API_KEY。", 503);
+  if (!key) return fail("Sumi助教還沒啟用：管理者需要先在 Vercel 設定 OPENAI_API_KEY。", 503);
 
   let body: { mode?: string; scenario?: string; feedback?: boolean; messages?: Msg[] };
   try { body = await req.json(); } catch { return fail("資料格式錯誤"); }
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 
   // 每人每日上限（Supabase 函式 ai_use，會順便 +1）
   const { data: allowed, error } = await me.supabase.rpc("ai_use", { daily_limit: DAILY_LIMIT });
-  if (error) return fail("AI 助教還沒啟用：管理者需要先在 Supabase 執行 setup-3-ai.sql。", 503);
+  if (error) return fail("Sumi助教還沒啟用：管理者需要先在 Supabase 執行 setup-3-ai.sql。", 503);
   if (!allowed) return fail(`今天的提問次數（${DAILY_LIMIT} 次）已用完，明天再來練習吧。`, 429);
 
   const userText = history.filter((m) => m.role === "user").slice(-3).map((m) => m.content).join("\n");

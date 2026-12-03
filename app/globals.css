@@ -306,3 +306,38 @@ table.prices b { font-weight: 500; }
 .ai-input textarea:focus { border-color: var(--gold); }
 .ai-actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
 @media (max-width: 640px) { .top { padding: 12px 16px; } .top nav { gap: 6px 14px; font-size: 13px; } .logo span { display: none; } .ai-msg.user { margin-left: 24px; } }
+
+/* 改版：三大區、功能卡片、頁面骨架 */
+a.plain { text-decoration: none; }
+a.plain:hover { color: var(--gold-ink); }
+.crumbs { font-size: 13px; color: var(--mute); margin-bottom: 14px; letter-spacing: .05em; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--gold-ink); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
+.tile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 150px; padding: 22px 22px 18px; background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--gold); text-decoration: none; color: var(--ink); transition: transform .2s, box-shadow .2s; }
+a.tile:hover, a.tile:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(26,26,26,.07); outline: none; }
+.tile b { font: 300 21px/1.35 var(--serif); }
+.tile small { color: var(--mute); font-size: 14px; line-height: 1.6; flex: 1; }
+.tile.off { border-top-color: var(--line); }
+.tile.off b { color: var(--mute); }
+.tag { align-self: flex-start; font-size: 12px; letter-spacing: .1em; padding: 2px 10px; border: 1px solid var(--line); color: var(--mute); background: var(--alt); white-space: nowrap; }
+.tag.ok { border-color: var(--gold); color: var(--gold-ink); background: #fff; }
+.plan-table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; }
+.plan-table th { text-align: left; font-weight: 400; font-size: 13px; color: var(--mute); letter-spacing: .1em; padding: 8px 10px; border-bottom: 1px solid var(--ink); }
+.plan-table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.q-table input { border: 1px solid var(--line); padding: 6px 8px; font-size: 15px; }
+.q-table input:focus { border-color: var(--gold); }
+.q-sum { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; margin: 24px 0 8px; padding: 18px 20px; background: var(--alt); }
+.q-sum label { margin: 0; }
+.q-sum label input { display: block; width: 130px; margin-top: 4px; background: #fff; border: 1px solid var(--line); padding: 6px 8px; }
+.q-sum div { display: grid; }
+.q-sum small { font-size: 12px; color: var(--mute); letter-spacing: .1em; }
+.q-sum b { font: 300 22px var(--serif); }
+.cl { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 22px; margin-top: 22px; }
+.cl-list { padding: 18px; background: var(--alt); align-self: start; }
+.cl-list input { background: #fff; padding: 8px 10px; border: 1px solid var(--line); font-size: 14px; }
+.cl-main { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.cl-sec { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px dashed var(--line); }
+.cl-sec b { font: 300 19px var(--serif); }
+.cl-sec p { margin: 0 0 8px; font-size: 14px; color: var(--mute); line-height: 1.7; flex: 1; }
+@media (max-width: 760px) { .cl { grid-template-columns: minmax(0, 1fr); } .q-table th:nth-child(4), .q-table td:nth-child(4) { display: none; } }

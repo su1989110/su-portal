@@ -96,7 +96,7 @@ export default async function CourseFrame({ course, href, crumbs, title, childre
           </article>
           <div className="cs-bottom">
             {prev ? <Link className="btn ghost small" href={prev.href}>‹ {prev.label}</Link> : <span />}
-            <Link href="/" className="back">返回學習首頁</Link>
+            <Link href="/training/knowledge" className="back">返回知識庫</Link>
             {next ? <Link className="btn small" href={next.href}>{next.label} ›</Link> : <span />}
           </div>
         </main>
