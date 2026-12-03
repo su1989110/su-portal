@@ -1,54 +1,59 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import Shell from "./Shell";
 import Tiles from "./Tiles";
-import Issues from "./Issues";
 import { requireApproved } from "@/lib/guard";
-import { zones } from "@/lib/sitemap";
+import { zones, adminTiles } from "@/lib/sitemap";
+import { courses, units, sectionKey, quizKey } from "@/lib/courses";
+import { loadProgress } from "@/lib/learning";
 
 export default async function Home() {
-  const { profile } = await requireApproved();
-  const [sec, train, news] = zones;
+  const { profile, supabase, user } = await requireApproved();
+  const isAdmin = profile.role === "admin";
+
+  // 提示橫幅：管理者看待審核人數；諮詢師看下一個該學的單元
+  let banner: { icon: string; title: string; sub: string; href: string; cta: string } | null = null;
+  if (isAdmin) {
+    const { count } = await supabase.from("profiles").select("id", { count: "exact", head: true }).eq("status", "pending");
+    if (count) banner = { icon: "審", title: `有 ${count} 位諮詢師等你審核`, sub: "諮詢師審核 · 點進去直接開通", href: "/admin", cta: "去審核 →" };
+  }
+  if (!banner) {
+    const { done, best } = await loadProgress(supabase, user.id);
+    outer: for (const c of courses) {
+      for (const u of units(c).filter((x) => x.ready)) {
+        const secs = c.content.units[String(u.no)].sections;
+        const firstUnread = secs.findIndex((_, n) => !done.has(sectionKey(c.key, u.no, n + 1)));
+        if (firstUnread >= 0) { banner = { icon: "學", title: `繼續學習：${c.short} 單元 ${u.no}｜${u.title}`, sub: `已讀 ${secs.length - secs.filter((_, n) => !done.has(sectionKey(c.key, u.no, n + 1))).length}／${secs.length} 節 · 讀完記得做課後測驗`, href: `/course/${c.key}/${u.no}/${firstUnread + 1}`, cta: "繼續 →" }; break outer; }
+        if (!best[quizKey(c.key, u.no)]?.passed) { banner = { icon: "測", title: `${c.short} 單元 ${u.no} 還沒通過課後測驗`, sub: "80 分及格 · 可以重複作答", href: `/course/${c.key}/${u.no}/quiz`, cta: "去測驗 →" }; break outer; }
+      }
+    }
+  }
+
   return (
-    <Shell isAdmin={profile.role === "admin"} name={profile.name} bare>
-      <header className="band hero">
-        <div>
-          <div className="k">SU. CONSULTANT PORTAL</div>
-          <h1 style={{ marginTop: 8 }}>歡迎回來，{profile.name}</h1>
-          <div className="hr" />
-          <p>諮詢工具、教育訓練、最新消息，都從這裡進入。</p>
-          <nav className="zones">
-            {zones.map((z) => <a key={z.key} href={`#${z.key}`}><span>{z.no}</span>{z.title}</a>)}
-          </nav>
-        </div>
-        <div className="ph"><img src="/img/profile.jpg" alt="素顏側臉形象照" /></div>
-      </header>
+    <Shell isAdmin={isAdmin} name={profile.name}>
+      <h1 className="hello">您好，{profile.name}</h1>
+      <p className="note" style={{ marginTop: 4 }}>請選擇要進入的項目</p>
 
-      {[sec, train].map((z, i) => (
-        <section key={z.key} className="band" id={z.key} style={i === 0 ? { background: "var(--alt)" } : undefined}><div className="wrap">
-          <div className="k">{z.no}　{z.en}</div>
-          <h2 className="sec-h"><Link href={z.href} className="plain">{z.title}</Link></h2>
-          <p className="note" style={{ marginTop: 6 }}>{z.lead}</p>
+      {banner && (
+        <Link href={banner.href} className="notice">
+          <span className="ico gold" aria-hidden="true">{banner.icon}</span>
+          <span className="txt"><b>{banner.title}</b><small>{banner.sub}</small></span>
+          <span className="btn small">{banner.cta}</span>
+        </Link>
+      )}
+
+      {zones.map((z) => (
+        <section key={z.key} className="zone">
+          <div className="zone-h"><span className="k">{z.no}　{z.en}</span><h2>{z.title}</h2></div>
           <Tiles tiles={z.tiles} />
-        </div></section>
+        </section>
       ))}
-
-      <section className="band" id={news.key} style={{ background: "var(--alt)" }}><div className="wrap two">
-        <div>
-          <div className="k">{news.no}　{news.en}</div>
-          <h2 className="sec-h">{news.title}</h2>
-          <Issues limit={3} />
-          <Link href="/news" className="btn small ghost" style={{ marginTop: 14 }}>看全部消息 ›</Link>
-        </div>
-        <div>
-          <h2 className="sec-h" style={{ marginTop: 26 }}>諮詢三原則</h2>
-          <ul className="rules">
-            <li>只說明學理，不保證效果</li>
-            <li>不診斷、不開處方，劑量與療程由醫師決定</li>
-            <li>出現疾病警訊，一律轉介醫師</li>
-          </ul>
-        </div>
-      </div></section>
+      {isAdmin && (
+        <section className="zone">
+          <div className="zone-h"><span className="k">ADMIN</span><h2>管理者</h2></div>
+          <Tiles tiles={adminTiles} />
+        </section>
+      )}
+      <p className="note" style={{ marginTop: 34 }}>諮詢三原則：只說明學理，不保證效果；不診斷、不開處方，劑量與療程由醫師決定；出現疾病警訊，一律轉介醫師。</p>
     </Shell>
   );
 }

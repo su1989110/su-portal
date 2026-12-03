@@ -1,22 +1,19 @@
-import Logo from "./Logo";
+export function Badge({ size = 64 }: { size?: number }) {
+  return <span className="badge" style={{ width: size, height: size, fontSize: size * 0.4 }}>SU.</span>;
+}
 
-export default function AuthLayout({ tag, title, lead, children }: { tag: string; title: string; lead?: string; children: React.ReactNode }) {
+export default function AuthLayout({ tag, title, lead, children }: { tag?: string; title: string; lead?: string; children: React.ReactNode }) {
   return (
-    <div className="auth">
-      <div className="ph">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/profile.jpg" alt="素顏側臉形象照" />
-      </div>
-      <div className="side">
-        <div className="box">
-          <Logo size="lg" />
-          <div className="hr" />
-          <div className="k">{tag}</div>
+    <div className="gate">
+      <div className="gate-in">
+        <div className="gate-head">
+          <Badge />
           <h1>{title}</h1>
-          {lead && <p className="lead">{lead}</p>}
-          {children}
-          <p className="foot">SU. 本真美學　內部教育訓練使用　照片為 AI 生成形象照</p>
+          {lead && <p>{lead}</p>}
+          {tag && <span className="k">{tag}</span>}
         </div>
+        <div className="gate-card">{children}</div>
+        <p className="foot">SU. 本真美學　內部教育訓練使用</p>
       </div>
     </div>
   );
