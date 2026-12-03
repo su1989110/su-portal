@@ -1,5 +1,5 @@
 // 網站架構：首頁三大區與底下的頁面（名稱改這裡即可）
-export const SECRETARY_NAME = "諮詢小秘書";
+export const SECRETARY_NAME = "Sumi大管家";
 
 export type Tile = { href: string; title: string; desc: string; status: "live" | "building" };
 export type Zone = { key: string; no: string; en: string; title: string; href: string; lead: string; tiles: Tile[] };
