@@ -41,4 +41,12 @@ export const adminTiles: Tile[] = [
   { href: "/admin/consents", title: "同意書範本", desc: "新增、修改同意書條文", status: "live", icon: "範", tone: "violet" },
 ];
 
+export const adminZone: Zone = {
+  key: "manage", no: "", en: "ADMIN", title: "管理者", href: "/manage",
+  lead: "諮詢師審核、成績、價格表與同意書範本。", tiles: adminTiles,
+};
+
+// 首頁大區塊的圖示
+export const zoneIcon: Record<string, string> = { secretary: "家", training: "學", news: "新", manage: "管" };
+
 export const zone = (k: string) => zones.find((z) => z.key === k)!;

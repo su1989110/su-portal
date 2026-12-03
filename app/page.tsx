@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Shell from "./Shell";
-import Tiles from "./Tiles";
 import { requireApproved } from "@/lib/guard";
-import { zones, adminTiles } from "@/lib/sitemap";
+import { zones, adminZone, zoneIcon } from "@/lib/sitemap";
 import { courses, units, sectionKey, quizKey } from "@/lib/courses";
 import { loadProgress } from "@/lib/learning";
 
@@ -42,17 +41,23 @@ export default async function Home() {
         </Link>
       )}
 
-      {zones.map((z) => (
-        <section key={z.key} className="zone">
-          <div className="zone-h"><span className="k">{z.no}　{z.en}</span><h2>{z.title}</h2></div>
-          <Tiles tiles={z.tiles} />
-        </section>
-      ))}
+      <div className="blocks">
+        {zones.map((z) => (
+          <Link key={z.key} href={z.href} className={`block b-${z.key}`}>
+            <span className="ico" aria-hidden="true">{zoneIcon[z.key]}</span>
+            <span className="k">{z.no ? `${z.no}　` : ""}{z.en}</span>
+            <b>{z.title}</b>
+            <small>{z.lead}</small>
+            <ul>{z.tiles.map((t) => <li key={t.href + t.title} className={t.status === "live" ? "" : "off"}>{t.title}</li>)}</ul>
+            <span className="go">進入 →</span>
+          </Link>
+        ))}
+      </div>
       {isAdmin && (
-        <section className="zone">
-          <div className="zone-h"><span className="k">ADMIN</span><h2>管理者</h2></div>
-          <Tiles tiles={adminTiles} />
-        </section>
+        <nav className="admin-links" aria-label="管理者">
+          <span className="k">ADMIN 管理者</span>
+          {adminZone.tiles.map((t) => <Link key={t.href} href={t.href}>{t.title}</Link>)}
+        </nav>
       )}
       <p className="note" style={{ marginTop: 34 }}>諮詢三原則：只說明學理，不保證效果；不診斷、不開處方，劑量與療程由醫師決定；出現疾病警訊，一律轉介醫師。</p>
     </Shell>
