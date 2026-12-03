@@ -30,6 +30,7 @@ export default async function Home() {
 
   return (
     <Shell isAdmin={isAdmin} name={profile.name}>
+      <div className="spec"><span><b>SU.</b> / consultant portal</span><span>{new Date().toLocaleDateString("zh-TW", { timeZone: "Asia/Taipei" })}　·　{isAdmin ? "admin" : "consultant"}</span></div>
       <h1 className="hello">您好，{profile.name}</h1>
       <p className="note" style={{ marginTop: 4 }}>請選擇要進入的項目</p>
 

@@ -18,7 +18,7 @@ export default function Shell({ isAdmin, name, children, bare }: { isAdmin: bool
         </nav>
       </header>
       {bare ? children : <main className="band"><div className="wrap">{children}</div></main>}
-      <footer className="band"><div className="wrap">SU. 本真美學　內部教育訓練使用　照片為 AI 生成形象照，不代表療效</div></footer>
+      <footer className="band"><div className="wrap">SU. 本真美學　照片為 AI 生成形象照，不代表療效</div></footer>
     </>
   );
 }

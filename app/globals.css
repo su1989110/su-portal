@@ -1,22 +1,25 @@
 /* SU. 本真美學 品牌 v1：精品極簡 × 珍珠光澤 */
 :root {
   /* SU. 本真美學 v2：Pantone 20-0142 Neon Navy × 象牙石材 */
-  --bg: #faf7f1;
-  --alt: #f1ece2;
+  --bg: #f4f5f7;
+  --alt: #e9ebef;
   --ink: #131936;
   --navy-2: #263374;
   --navy-3: #0b0f24;
   --sky: #e9edf7;
-  --mute: #565c75;
-  --line: #ded7c9;
-  --gold: #a88c5f;
-  --gold-ink: #6f5a36;
+  --metal: linear-gradient(135deg, #f7f8fa 0%, #d9dde3 22%, #b7bdc7 45%, #eef0f3 62%, #a9b0bb 82%, #d3d7dd 100%);
+  --metal-soft: linear-gradient(160deg, #ffffff 0%, #eceef1 55%, #dfe2e7 100%);
+  --mute: #555c6e;
+  --line: #d4d8df;
+  --gold: #8b95a8;
+  --gold-ink: #3f4a63;
   --pearl-pink: #e6eaf5;
   --pearl-violet: #d9deee;
   --pearl: radial-gradient(120% 90% at 85% 10%, #ffffff 0%, #eef1f8 45%, #d9deee 80%, #c3cae3 100%);
-  --serif: "Noto Serif TC", "Songti TC", serif;
-  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --latin: "Cormorant Garamond", Georgia, serif;
+  --serif: "IBM Plex Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --sans: "IBM Plex Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --latin: "IBM Plex Sans", "Noto Sans TC", sans-serif;
+  --mono: "IBM Plex Mono", "Noto Sans TC", ui-monospace, monospace;
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font: 300 16px/1.8 var(--sans); overflow-x: clip; }
@@ -524,3 +527,56 @@ body:has(.hello) main.band { background: linear-gradient(170deg, #fbf9f5 0%, var
 .ai-msg { border-left-color: var(--ink); }
 .ai-msg.user { border-left-color: var(--gold); }
 footer.band { background: var(--ink); color: #a9afc6; }
+
+/* ── v3 金屬科技感：IBM Plex、拉絲銀、技術標籤 ── */
+body { font-weight: 300; letter-spacing: .01em; }
+h1, h2 { font-weight: 300; letter-spacing: -.005em; }
+.k, .crumb, .zone-h .k, .who small, .pill, .tag, .go, .card .go, .foot, footer.band, .lbl-row span, .q-sum small, .ai-msg .who, .plan-table th { font-family: var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.k { color: var(--gold-ink); font-size: 12px; }
+.badge { font-family: var(--sans); font-style: normal; font-weight: 500; letter-spacing: -.02em; background: var(--metal); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.12), 0 6px 18px rgba(19,25,54,.25); border-radius: 18%; }
+.top .badge, .gate .badge { background: var(--metal); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(255,255,255,.15), 0 8px 22px rgba(0,0,0,.35); }
+.top { border-bottom: 0; box-shadow: inset 0 -1px 0 rgba(255,255,255,.08); }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--metal); opacity: .9; }
+.brand b { font-family: var(--sans); font-weight: 400; letter-spacing: .02em; }
+.brand small { font-family: var(--mono); letter-spacing: .14em; font-size: 11px; text-transform: uppercase; }
+.tb { border-radius: 6px; font-size: 13px; }
+
+/* 登入：深藍 + 金屬漸層光 */
+.gate { background:
+  radial-gradient(70% 60% at 80% 0%, rgba(140,155,200,.22), transparent 60%),
+  linear-gradient(180deg, var(--ink) 0, #1b2246 330px, var(--bg) 330px); }
+.gate-head h1 { font-family: var(--sans); font-weight: 300; font-size: 28px; letter-spacing: .01em; }
+.gate-head p { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: #a9b0c8; }
+.gate-card { border-radius: 10px; border: 1px solid #e3e6eb; }
+.gate-card::after { content: "SU. / CONSULTANT PORTAL"; display: block; margin: 26px -32px -30px; padding: 12px 32px; border-top: 1px solid var(--line); font: 400 11px var(--mono); letter-spacing: .14em; color: var(--mute); background: var(--metal-soft); border-radius: 0 0 10px 10px; }
+.gate-card input:not([type=checkbox]):not([type=hidden]) { border-radius: 6px; background: #fbfbfc; }
+.btn { border-radius: 6px; font-family: var(--mono); letter-spacing: .2em; font-weight: 500; font-size: 13px; text-transform: uppercase; }
+.btn.small { font-size: 12px; letter-spacing: .12em; }
+
+/* 首頁：冷調銀灰背景、技術感卡片 */
+body:has(.hello) main.band { background: linear-gradient(175deg, #fafbfc 0%, #eef0f3 45%, #dfe2e7 100%); }
+.hello { font-family: var(--sans); font-weight: 300; font-size: clamp(30px, 4vw, 44px); letter-spacing: -.01em; }
+.spec { display: flex; justify-content: space-between; gap: 12px; font: 400 12px var(--mono); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; padding-bottom: 14px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+.spec b { color: var(--ink); font-weight: 500; }
+.notice { border-radius: 10px; border: 1px solid #cfd4dc; background: linear-gradient(100deg, #ffffff 0%, #f1f3f6 60%, #e4e8ef 100%); }
+.zone { margin-top: 44px; }
+.zone-h { align-items: center; border-top: 1px solid var(--line); padding-top: 14px; }
+.zone-h h2 { font-family: var(--sans); font-weight: 300; font-size: 24px; }
+.cards { gap: 16px; }
+.card { border-radius: 10px; border: 1px solid #dde1e7; background: var(--metal-soft); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(19,25,54,.05), 0 12px 28px rgba(19,25,54,.06); }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 10px 10px 0 0; background: var(--metal); opacity: .8; }
+.card:hover { border-color: #9aa3b4; box-shadow: inset 0 1px 0 #fff, 0 20px 40px rgba(19,25,54,.14); }
+.card b { font-family: var(--sans); font-weight: 400; font-size: 18px; }
+.card .go { font-size: 11px; color: var(--ink); }
+.card.off { background: #f3f4f6; }
+.ico { border-radius: 10px; font-family: var(--sans); font-weight: 400; font-size: 21px; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 12px rgba(19,25,54,.18); }
+.ico.ink, .ico.rose, .ico.violet { color: #eef0f5; }
+.ico.ink { background: linear-gradient(150deg, #2b3566 0%, #131936 70%); }
+.ico.rose { background: linear-gradient(150deg, #34479b 0%, #1a2560 75%); }
+.ico.violet { background: linear-gradient(150deg, #4c5a8f 0%, #232b55 75%); }
+.ico.gold, .ico.mocha { background: var(--metal); color: var(--ink); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.ico.grey { background: linear-gradient(150deg, #e6e8ec, #c7ccd4); color: #fff; }
+.pill { border-radius: 4px; font-size: 10px; background: #fff; }
+footer.band { font-size: 11px; background: var(--ink); color: #9aa2bb; box-shadow: inset 0 2px 0 rgba(255,255,255,.06); }
+.tile, .soon-box, .ai-msg, .consent-doc { border-radius: 8px; }
+@media (max-width: 640px) { .gate-card::after { margin: 22px -20px -24px; padding: 10px 20px; } .spec span:last-child { display: none; } }

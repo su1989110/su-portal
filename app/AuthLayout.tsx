@@ -13,7 +13,6 @@ export default function AuthLayout({ tag, title, lead, children }: { tag?: strin
           {tag && <span className="k">{tag}</span>}
         </div>
         <div className="gate-card">{children}</div>
-        <p className="foot">SU. 本真美學　內部教育訓練使用</p>
       </div>
     </div>
   );
