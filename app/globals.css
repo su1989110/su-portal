@@ -45,7 +45,7 @@ input:focus { border-bottom-color: var(--gold); }
 .btn[disabled] { opacity: .6; cursor: default; }
 .btn.ghost { background: transparent; color: var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: #fff; }
-.btn.small { width: auto; margin: 0; padding: 6px 14px; font-size: 13px; letter-spacing: .1em; }
+.btn.small { white-space: nowrap; width: auto; margin: 0; padding: 6px 14px; font-size: 13px; letter-spacing: .1em; }
 .alt { font-size: 13px; color: var(--mute); margin-top: 22px; }
 .alt a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 .msg { font-size: 14px; padding: 12px 14px; margin-top: 18px; border-left: 2px solid var(--gold); background: var(--alt); }
@@ -341,3 +341,40 @@ a.tile:hover, a.tile:focus-visible { transform: translateY(-3px); box-shadow: 0 
 .cl-sec b { font: 300 19px var(--serif); }
 .cl-sec p { margin: 0 0 8px; font-size: 14px; color: var(--mute); line-height: 1.7; flex: 1; }
 @media (max-width: 760px) { .cl { grid-template-columns: minmax(0, 1fr); } .q-table th:nth-child(4), .q-table td:nth-child(4) { display: none; } }
+
+/* 線上同意書 */
+.reader-head a.btn:not(.ghost) { color: #fff; }
+.reader-head a.btn:not(.ghost):hover { color: var(--ink); }
+.err { color: #8c3b33; font-size: 14px; margin: 12px 0 0; }
+.ok-msg { color: var(--gold-ink); background: var(--alt); padding: 10px 14px; font-size: 15px; }
+.search-row { display: flex; gap: 10px; align-items: center; flex: 1; max-width: 420px; }
+.search-row input { border: 1px solid var(--line); padding: 6px 10px; font-size: 15px; }
+.sign { max-width: 760px; margin-top: 10px; }
+.sel { width: 100%; padding: 10px; border: 1px solid var(--line); background: #fff; font: 300 16px var(--sans); color: var(--ink); border-radius: 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.consent-doc { background: #fff; border: 1px solid var(--line); padding: clamp(20px, 4vw, 44px); margin: 12px 0 18px; }
+.consent-doc h2 { font-size: 24px; text-align: center; margin-bottom: 20px; }
+.consent-body { white-space: pre-wrap; font-size: 16px; line-height: 2; }
+.consent-doc .meta { margin: 20px 0 0; text-align: right; color: var(--mute); font-size: 14px; }
+.logo-line { font: italic 500 18px var(--latin); color: var(--gold-ink); text-align: center; margin-bottom: 6px; }
+.chk { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; color: var(--ink); margin: 0 0 16px; cursor: pointer; }
+.chk input { width: 22px; height: 22px; flex: none; margin-top: 4px; accent-color: var(--ink); }
+.sigpad { border: 1px solid var(--ink); background: #fff; }
+.sig-head { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px dashed var(--line); font-size: 13px; color: var(--mute); }
+.sigpad canvas { display: block; width: 100%; height: 220px; touch-action: none; cursor: crosshair; }
+.consent-meta { width: 100%; border-collapse: collapse; margin: 26px 0 18px; font-size: 14px; }
+.consent-meta th { text-align: left; font-weight: 400; color: var(--mute); width: 14%; padding: 8px; border: 1px solid var(--line); background: var(--alt); white-space: nowrap; }
+.consent-meta td { padding: 8px; border: 1px solid var(--line); }
+.sig-box { display: flex; align-items: flex-end; gap: 16px; justify-content: flex-end; }
+.sig-box span { font-size: 13px; color: var(--mute); }
+.sig-box img { width: 260px; max-width: 70%; border-bottom: 1px solid var(--ink); }
+.tpl { border: 1px solid var(--line); padding: 14px 18px; margin: 12px 0; }
+.tpl summary { cursor: pointer; display: flex; gap: 12px; align-items: center; }
+.tpl-form textarea { width: 100%; border: 1px solid var(--line); padding: 10px 12px; font: 300 15px/1.8 var(--sans); color: var(--ink); }
+@media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } .consent-meta th { width: auto; } .consent-meta tr { display: grid; grid-template-columns: auto 1fr; } }
+@media print {
+  .top, footer, .noprint { display: none !important; }
+  .band { padding: 0 !important; }
+  .consent-doc { border: 0; padding: 0; margin: 0; }
+  body { font-size: 12pt; }
+}

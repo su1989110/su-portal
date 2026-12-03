@@ -16,6 +16,7 @@ export default function Shell({ isAdmin, name, children, bare }: { isAdmin: bool
           {isAdmin && <Link href="/admin">諮詢師審核</Link>}
           {isAdmin && <Link href="/admin/scores">成績總表</Link>}
           {isAdmin && <Link href="/admin/prices">價格表更新</Link>}
+          {isAdmin && <Link href="/admin/consents">同意書範本</Link>}
           <span>{name}</span>
           <form action={logout}><button className="linkbtn">登出</button></form>
         </nav>

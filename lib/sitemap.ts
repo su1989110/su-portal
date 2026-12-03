@@ -7,9 +7,9 @@ export type Zone = { key: string; no: string; en: string; title: string; href: s
 export const zones: Zone[] = [
   {
     key: "secretary", no: "01", en: "CONSULT ASSISTANT", title: SECRETARY_NAME, href: "/secretary",
-    lead: "諮詢現場用得到的工具：顧客資料、價格查詢與試算、案例照片。",
+    lead: "諮詢現場用得到的工具：線上同意書、價格查詢與試算、案例照片。",
     tiles: [
-      { href: "/secretary/clients", title: "顧客資料", desc: "線上同意書簽署、照片、醫師診斷紀錄、購買紀錄", status: "building" },
+      { href: "/secretary/consents", title: "線上同意書", desc: "顧客在平板或手機上閱讀、手寫簽名，可列印或存 PDF", status: "live" },
       { href: "/prices", title: "價格查詢", desc: "配合院所療程項目、成本價與售價", status: "live" },
       { href: "/secretary/quote", title: "報價試算表", desc: "台灣、上海、韓國療程組合試算", status: "building" },
       { href: "/secretary/cases", title: "案例照片下載", desc: "依療程分類的案例照片", status: "building" },
