@@ -8,7 +8,7 @@ export default function Shell({ isAdmin, name, children, bare }: { isAdmin: bool
       <header className="top">
         <Link href="/" className="brand" aria-label="回首頁">
           <Badge size={40} />
-          <span><b>SU. 本真美學</b><small>諮詢師入口</small></span>
+          <span><b>SU. 本真美學</b><small>Portal</small></span>
         </Link>
         <nav>
           <Link href="/" className="tb">所有項目</Link>

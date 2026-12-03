@@ -548,7 +548,7 @@ h1, h2 { font-weight: 300; letter-spacing: -.005em; }
 .gate-head h1 { font-family: var(--sans); font-weight: 300; font-size: 28px; letter-spacing: .01em; }
 .gate-head p { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: #a9b0c8; }
 .gate-card { border-radius: 10px; border: 1px solid #e3e6eb; }
-.gate-card::after { content: "SU. / CONSULTANT PORTAL"; display: block; margin: 26px -32px -30px; padding: 12px 32px; border-top: 1px solid var(--line); font: 400 11px var(--mono); letter-spacing: .14em; color: var(--mute); background: var(--metal-soft); border-radius: 0 0 10px 10px; }
+.gate-card::after { content: "SU. / PORTAL"; display: block; margin: 26px -32px -30px; padding: 12px 32px; border-top: 1px solid var(--line); font: 400 11px var(--mono); letter-spacing: .14em; color: var(--mute); background: var(--metal-soft); border-radius: 0 0 10px 10px; }
 .gate-card input:not([type=checkbox]):not([type=hidden]) { border-radius: 6px; background: #fbfbfc; }
 .btn { border-radius: 6px; font-family: var(--mono); letter-spacing: .2em; font-weight: 500; font-size: 13px; text-transform: uppercase; }
 .btn.small { font-size: 12px; letter-spacing: .12em; }
