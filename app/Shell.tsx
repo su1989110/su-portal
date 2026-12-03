@@ -11,6 +11,7 @@ export default function Shell({ isAdmin, name, children, bare }: { isAdmin: bool
           <span><b>SU. 本真美學</b><small>Portal</small></span>
         </Link>
         <nav>
+          {isAdmin && <Link href="/manage" className="tb">管理者專區</Link>}
           <Link href="/" className="tb">所有項目</Link>
           <Link href="/account/password" className="tb">變更密碼</Link>
           <span className="who"><b>{name}</b><small>{isAdmin ? "ADMIN" : "CONSULTANT"}</small></span>

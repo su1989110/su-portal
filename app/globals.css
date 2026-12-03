@@ -447,7 +447,7 @@ a.tile:hover, a.tile:focus-visible { transform: translateY(-3px); box-shadow: 0 
 .ico.grey { background: linear-gradient(140deg, #d6d2cc, #b4afa7); }
 body:has(.hello) main.band { background: linear-gradient(160deg, #fbf9f5 0%, var(--alt) 60%, #e9edf7 100%); }
 @media (max-width: 640px) {
-  .brand small, .top nav .tb:first-child { display: none; }
+  .brand small { display: none; }
   .who { display: none; }
   .top nav { gap: 6px; }
   .tb { padding: 5px 10px; font-size: 13px; }
