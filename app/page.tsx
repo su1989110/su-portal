@@ -55,8 +55,7 @@ export default async function Home() {
       </div>
       {isAdmin && (
         <nav className="admin-links" aria-label="管理者">
-          <span className="k">ADMIN 管理者</span>
-          {adminZone.tiles.map((t) => <Link key={t.href} href={t.href}>{t.title}</Link>)}
+          <Link href="/manage">管理者專區</Link>
         </nav>
       )}
       <p className="note" style={{ marginTop: 34 }}>諮詢三原則：只說明學理，不保證效果；不診斷、不開處方，劑量與療程由醫師決定；出現疾病警訊，一律轉介醫師。</p>
