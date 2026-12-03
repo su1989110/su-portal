@@ -71,7 +71,7 @@ function SignaturePad({ onChange }: { onChange: (v: string) => void }) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       c.width = r.width * dpr; c.height = r.height * dpr;
       const g = c.getContext("2d")!;
-      g.scale(dpr, dpr); g.lineWidth = 2.4; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "#1a1a1a";
+      g.scale(dpr, dpr); g.lineWidth = 2.4; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "#131936";
       strokes.current = 0; onChange("");
     };
     fit();
