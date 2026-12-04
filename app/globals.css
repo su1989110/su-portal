@@ -878,3 +878,7 @@ main.band { background: var(--paper); }
 @media (max-width: 640px) { .gate .badge { font-size: 90px !important; } .gate-card { padding: 30px 22px; } }
 .gate::before { border-radius: 0 !important; }
 @media (max-width: 640px) { .gate::before { width: 100vw; height: 160px; top: calc(52% + 40px); } .gate-in { padding-left: 28px; padding-right: 28px; } }
+/* v7c 黑色改深藍 #131936 */
+:root { --spot: #131936; --ink: #131936; --line: #131936; }
+.btn:active, .gate-card .btn:active { background: #0b0f24; }
+.gate-head p { color: #c9cde0; }
