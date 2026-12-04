@@ -911,3 +911,5 @@ main.band { background: var(--paper); }
   .issue-line { justify-content: center; }
 }
 :root { --gold: #b8860b; --gold-ink: #131936; }
+/* 登入卡片只留一層 */
+.gate-card, .gate-card:hover { box-shadow: 0 40px 70px rgba(19,25,54,.28) !important; }
