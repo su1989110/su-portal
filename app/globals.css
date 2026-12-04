@@ -866,3 +866,13 @@ main.band { background: var(--paper); }
 .cs-head { background: var(--spot) !important; border-bottom: 0; }
 .cs-head .k, .cs-head .ct { color: #fff; }
 .k { color: var(--spot); }
+/* v7b 登入：黑色色塊＋白色卡片疊層 */
+.gate { background: linear-gradient(180deg, var(--spot) 0, var(--spot) 52%, var(--paper) 52%); }
+.gate::before { display: block; content: ""; position: absolute; left: 50%; top: calc(52% - 1px); width: min(760px, 92vw); height: 220px; transform: translateX(-50%); background: var(--mustard); z-index: 0; }
+.gate-in { max-width: 520px; }
+.gate .badge { color: #fff !important; }
+.gate-head h1 { color: #fff; border-color: rgba(255,255,255,.7); }
+.gate-head p { color: #cfcfcf; }
+.gate-card { background: #fff; padding: 40px 44px 34px; border: 1px solid var(--spot); box-shadow: 0 30px 60px rgba(0,0,0,.18); position: relative; z-index: 1; }
+.gate-card::before { content: "MEMBER LOGIN"; display: block; font: 500 11px "Poppins", sans-serif; letter-spacing: .4em; text-align: center; padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1px solid var(--spot); }
+@media (max-width: 640px) { .gate .badge { font-size: 90px !important; } .gate-card { padding: 30px 22px; } }
