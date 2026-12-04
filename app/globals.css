@@ -876,3 +876,5 @@ main.band { background: var(--paper); }
 .gate-card { background: #fff; padding: 40px 44px 34px; border: 1px solid var(--spot); box-shadow: 0 30px 60px rgba(0,0,0,.18); position: relative; z-index: 1; }
 .gate-card::before { content: "MEMBER LOGIN"; display: block; font: 500 11px "Poppins", sans-serif; letter-spacing: .4em; text-align: center; padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1px solid var(--spot); }
 @media (max-width: 640px) { .gate .badge { font-size: 90px !important; } .gate-card { padding: 30px 22px; } }
+.gate::before { border-radius: 0 !important; }
+@media (max-width: 640px) { .gate::before { width: 100vw; height: 160px; top: calc(52% + 40px); } .gate-in { padding-left: 28px; padding-right: 28px; } }
