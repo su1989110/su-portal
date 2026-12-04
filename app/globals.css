@@ -900,3 +900,13 @@ main.band { background: var(--paper); }
 .block:hover { transform: translate(-3px,-3px) !important; }
 .notice { background: #fff; border: 1px solid var(--spot); border-left: 6px solid var(--mustard); box-shadow: 0 18px 40px rgba(19,25,54,.10); padding: 18px 24px; }
 @media (max-width: 900px) { .blocks { gap: 34px; } }
+/* v7f 收尾 */
+:root { --orange: #b8860b; }
+.empty-video { background: linear-gradient(135deg, var(--spot) 0%, #232b55 60%, #3a3f63 100%) !important; color: #fff !important; border: 0 !important; }
+.empty-video span { border-color: #fff !important; color: #fff !important; }
+.empty-video p { color: #e6e1cf !important; }
+@media (max-width: 640px) {
+  .brand small, .brand b { display: none; }
+  .issue-line span:nth-child(1), .issue-line span:nth-child(3) { display: none; }
+  .issue-line { justify-content: center; }
+}
