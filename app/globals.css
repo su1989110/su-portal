@@ -882,3 +882,7 @@ main.band { background: var(--paper); }
 :root { --spot: #131936; --ink: #131936; --line: #131936; }
 .btn:active, .gate-card .btn:active { background: #0b0f24; }
 .gate-head p { color: #c9cde0; }
+/* v7d 不用斜體 */
+*, *::before, *::after { font-style: normal !important; }
+.gate-head p { font-family: "Noto Sans TC", sans-serif; font-size: 15px; letter-spacing: .12em; }
+.block small, .b-secretary small, .b-news small, .b-training small { font-family: "Noto Sans TC", sans-serif; font-size: 14px; line-height: 1.8; }
