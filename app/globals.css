@@ -681,3 +681,17 @@ footer.band { background: var(--grain), var(--euca-2); color: #cdbf9f; border-to
 .b-training li.off { color: #a8957a; }
 .notice .btn { background: var(--auber); border-color: var(--auber); color: #f3dfae; }
 .notice:hover .btn { background: var(--auber-2); }
+/* v5b：年輕化字體（Poppins × 思源黑體） */
+:root { --serif: "Poppins", "Noto Sans TC", sans-serif; --latin: "Poppins", "Noto Sans TC", sans-serif; --sans: "Poppins", "Noto Sans TC", "PingFang TC", sans-serif; }
+h1, h2, .hello, .block b, .gate-head h1, .card b, .zone-h h2, .brand b { font-family: "Poppins", "Noto Sans TC", sans-serif; font-weight: 500; }
+.hello { letter-spacing: .02em; font-weight: 600; }
+.block b { letter-spacing: .04em; font-size: 30px; }
+.gate-head h1 { letter-spacing: .08em; font-weight: 500; }
+.k, .spec, .block .k, .block .go, .card .go, .brand small, .who small { font-family: "Poppins", sans-serif; font-weight: 500; letter-spacing: .18em; font-size: 11px; }
+.brand b { letter-spacing: .06em; }
+.btn, .gate-card .btn { font-family: "Poppins", "Noto Sans TC", sans-serif; font-weight: 500; letter-spacing: .14em; border-radius: 999px; }
+.tb { border-radius: 999px; font-family: "Poppins", "Noto Sans TC", sans-serif; }
+.block, .card, .notice, .gate-card { border-radius: 14px; }
+.block li, .pill { border-radius: 999px; }
+.badge, .ico { font-family: "Poppins", "Noto Sans TC", sans-serif !important; font-weight: 500; }
+body { font-family: "Poppins", "Noto Sans TC", sans-serif; letter-spacing: .01em; }
