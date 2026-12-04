@@ -790,3 +790,79 @@ body:has(.hello) main.band::before { top: auto; bottom: -150px; right: -120px; w
 body:has(.hello) main.band::before { display: none; }
 .b-secretary::after { width: 170px; height: 170px; right: -50px; bottom: -60px; opacity: 1; }
 .spec { position: relative; }
+
+/* ══ v7 提案：時尚雜誌編排（黑白 + 芥末黃點綴） ══ */
+:root {
+  --paper: #fbfaf7; --spot: #111; --mustard: #d9a321;
+  --bg: #fbfaf7; --alt: #f2efe8; --ink: #111; --mute: #5a5a5a; --line: #111;
+  --didone: "Bodoni Moda", "Noto Serif TC", serif;
+}
+body { background: var(--paper); font-family: "Poppins", "Noto Sans TC", sans-serif; }
+h1, h2, .card b, .zone-h h2 { font-family: var(--didone); font-weight: 400; letter-spacing: 0; }
+.k, .spec, .block .k, .block .go, .card .go, .brand small, .who small, .issue-line { font-family: "Poppins", sans-serif; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; font-size: 11px; color: var(--spot); }
+
+/* 登入：白底 + 巨大刊頭 */
+.gate { background: var(--paper); }
+.gate::before, .gate::after { display: none; }
+.gate .badge { width: auto !important; height: auto !important; border: 0 !important; box-shadow: none !important; background: none !important; font: 800 120px/0.9 var(--didone) !important; color: var(--spot) !important; letter-spacing: -.02em; }
+.gate-head h1 { font: 400 15px "Poppins", "Noto Sans TC", sans-serif; letter-spacing: .5em; color: var(--spot); margin-top: 14px; padding: 12px 0; border-top: 1px solid var(--spot); border-bottom: 1px solid var(--spot); }
+.gate-head p { font-family: var(--didone); font-style: italic; letter-spacing: .02em; font-size: 18px; color: var(--mute); opacity: 1; }
+.gate-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 10px 0 0; }
+.gate-card input:not([type=checkbox]):not([type=hidden]) { border: 0; border-bottom: 1px solid var(--spot); border-radius: 0; background: transparent; padding: 10px 0; }
+.btn, .gate-card .btn { background: var(--spot); border: 1px solid var(--spot); color: #fff; border-radius: 0; box-shadow: none; letter-spacing: .4em; font-weight: 500; }
+.btn:hover, .gate-card .btn:hover { background: var(--mustard); border-color: var(--mustard); color: var(--spot); box-shadow: none; transform: none; }
+.btn:active, .gate-card .btn:active { background: #000; color: #fff; transform: none; box-shadow: none; }
+.btn.ghost { background: transparent; color: var(--spot); }
+.btn.ghost:hover { background: var(--spot); color: #fff; }
+
+/* 工具列：極簡黑白 */
+.top { background: var(--paper); border-bottom: 1px solid var(--spot); }
+.top .badge { border: 0; box-shadow: none; background: none; font: 800 26px var(--didone) !important; width: auto !important; color: var(--spot); }
+.brand b { font-family: "Poppins", sans-serif; font-weight: 500; letter-spacing: .3em; font-size: 12px; text-transform: uppercase; }
+.brand small { color: var(--mute); }
+.tb { border: 0; border-radius: 0; background: transparent; padding: 4px 2px; font-size: 13px; letter-spacing: .12em; border-bottom: 1px solid transparent; }
+.tb:hover { background: transparent; color: var(--spot); border-bottom-color: var(--spot); }
+.top nav { gap: 22px; }
+
+/* 首頁：雜誌封面 */
+body:has(.hello) main.band { background: var(--paper); }
+.spec { display: none; }
+.masthead { font: 800 clamp(120px, 20vw, 260px)/0.82 var(--didone); text-align: center; letter-spacing: -.03em; color: var(--spot); margin: 10px 0 0; }
+.issue-line { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; margin: 18px 0 40px; border-top: 1px solid var(--spot); border-bottom: 3px double var(--spot); }
+.hello { font: 400 clamp(28px, 3.4vw, 40px)/1.3 "Noto Serif TC", serif; color: var(--spot) !important; -webkit-text-fill-color: var(--spot) !important; letter-spacing: .06em; }
+.notice { background: transparent; border: 0; border-left: 4px solid var(--mustard); border-radius: 0; box-shadow: none; padding: 12px 20px; }
+.notice .ico { display: none; }
+.notice .btn { background: var(--spot); color: #fff; }
+.blocks { gap: 0; border-top: 1px solid var(--spot); margin-top: 40px; }
+.block, .b-secretary, .b-training, .b-news, .block:hover { background: transparent !important; color: var(--spot) !important; border: 0; border-right: 1px solid var(--spot); border-radius: 0; box-shadow: none !important; transform: none !important; min-height: 420px; padding: 30px 30px 26px; }
+.block:last-child { border-right: 0; }
+.block::after { display: none; }
+.block .ico { display: none; }
+.block::before { content: attr(data-no); }
+.block .k { color: var(--spot) !important; }
+.block b, .b-secretary b, .b-news b, .b-training b { font: 400 40px/1.2 "Noto Serif TC", serif !important; letter-spacing: .04em; color: var(--spot) !important; -webkit-text-fill-color: var(--spot) !important; margin: 6px 0 4px; }
+.block small, .b-secretary small, .b-news small, .b-training small { color: var(--mute) !important; font-family: var(--didone); font-style: italic; font-size: 16px; }
+.block li, .b-training li, .b-news li, .b-secretary li { border: 0; border-bottom: 1px solid #c8c8c8; border-radius: 0; background: transparent; color: var(--spot) !important; padding: 6px 0; width: 100%; font-size: 14px; }
+.block li.off { color: #9a9a9a !important; }
+.block ul { gap: 0; flex-direction: column; flex-wrap: nowrap; }
+.block .go { color: var(--spot) !important; border-bottom: 1px solid var(--spot); align-self: flex-start; padding-bottom: 3px; }
+.block:hover .go { background: var(--mustard); }
+.b-news { background: var(--spot) !important; color: #fff !important; }
+.b-news b { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+.b-news .k, .b-news .go, .b-news li { color: #fff !important; }
+.b-news .go { border-color: #fff; }
+.b-news:hover .go { color: var(--spot) !important; }
+.b-news li { border-color: #444; }
+.b-news small { color: #bbb !important; }
+footer.band { background: var(--paper); color: var(--spot); border-top: 1px solid var(--spot); }
+/* 內頁 */
+main.band { background: var(--paper); }
+.card, .card:hover { background: transparent; border: 0; border-top: 1px solid var(--spot); border-radius: 0; box-shadow: none; transform: none; padding-left: 0; }
+.card:hover .go { background: var(--mustard); }
+.card b { font: 400 24px "Noto Serif TC", serif; }
+.card.off { background: transparent; border-top-color: #bbb; }
+.ico { display: none; }
+.pill { background: var(--mustard); border: 0; color: var(--spot); border-radius: 0; }
+.cs-head { background: var(--spot) !important; border-bottom: 0; }
+.cs-head .k, .cs-head .ct { color: #fff; }
+.k { color: var(--spot); }
