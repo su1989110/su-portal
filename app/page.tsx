@@ -53,7 +53,7 @@ export default async function Home() {
           </Link>
         ))}
       </div>
-      <p className="note" style={{ marginTop: 34 }}>諮詢三原則：只說明學理，不保證效果；不診斷、不開處方，劑量與療程由醫師決定；出現疾病警訊，一律轉介醫師。</p>
+      <p className="note" style={{ marginTop: 34, textAlign: "center" }}>諮詢三原則：只說明學理，不保證效果；不診斷、不開處方，劑量與療程由醫師決定；出現疾病警訊，一律轉介醫師。</p>
     </Shell>
   );
 }
