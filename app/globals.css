@@ -780,3 +780,10 @@ main.band { background: var(--cream); }
 .k { color: var(--orange); }
 .cs-head { background: var(--mustard) !important; color: var(--spot); border-bottom: 3px solid var(--spot); }
 .cs-head .k { color: var(--spot); } .cs-head .ct { color: var(--spot); }
+.block > * { position: relative; z-index: 1; }
+.b-secretary b { color: var(--spot) !important; -webkit-text-fill-color: var(--spot) !important; }
+.b-news b { color: var(--cream) !important; -webkit-text-fill-color: var(--cream) !important; }
+.b-training b { -webkit-text-fill-color: #fff !important; }
+.hello { -webkit-text-fill-color: var(--spot) !important; }
+body:has(.hello) main.band::before { top: auto; bottom: -150px; right: -120px; width: 420px; height: 420px; }
+.b-secretary::after { opacity: .6; }
