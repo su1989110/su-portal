@@ -910,3 +910,4 @@ main.band { background: var(--paper); }
   .issue-line span:nth-child(1), .issue-line span:nth-child(3) { display: none; }
   .issue-line { justify-content: center; }
 }
+:root { --gold: #b8860b; --gold-ink: #131936; }
