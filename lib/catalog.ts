@@ -48,6 +48,7 @@ export const books: Section[] = [
 export type Issue = { slug: string; no: string; title: string; note: string; img: string };
 // 週報：新的一期加在最上面
 export const issues: Issue[] = [
+  { slug: "weekly-02", no: "VOL.02", title: "中日韓醫美市場週報", note: "第二期：誰能決定療程？", img: "/img/weekly-02/skin-glow.jpg" },
   { slug: "weekly-01", no: "VOL.01", title: "中日韓醫美市場週報", note: "第一期圖卡", img: "/img/texture.jpg" },
 ];
 
