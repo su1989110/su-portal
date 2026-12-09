@@ -8,11 +8,12 @@ export type Zone = { key: string; no: string; en: string; title: string; href: s
 export const zones: Zone[] = [
   {
     key: "secretary", no: "01", en: "CONSULT ASSISTANT", title: SECRETARY_NAME, href: "/secretary",
-    lead: "諮詢現場用得到的工具：線上同意書、價格查詢與試算、案例照片。",
+    lead: "諮詢現場用得到的工具：線上同意書、價格查詢與試算、客人用連結、案例照片。",
     tiles: [
       { href: "/secretary/consents", title: "線上同意書", desc: "顧客閱讀、手寫簽名 · 列印存 PDF", status: "live", icon: "簽", tone: "gold" },
       { href: "/prices", title: "價格查詢", desc: "配合院所療程 · 成本價與售價", status: "live", icon: "價", tone: "mocha" },
       { href: "/secretary/quote", title: "報價試算表", desc: "台灣 · 上海 · 韓國療程試算", status: "live", icon: "算", tone: "ink" },
+      { href: "/secretary/soso", title: "SO.SO纖 格數計算", desc: "客人用 · 複製連結傳給客人", status: "live", icon: "纖", tone: "violet" },
       { href: "/secretary/cases", title: "案例照片下載", desc: "依療程分類的案例照片", status: "building", icon: "案", tone: "rose" },
     ],
   },

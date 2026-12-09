@@ -913,3 +913,54 @@ main.band { background: var(--paper); }
 :root { --gold: #b8860b; --gold-ink: #131936; }
 /* 登入卡片只留一層 */
 .gate-card, .gate-card:hover { box-shadow: 0 40px 70px rgba(19,25,54,.28) !important; }
+/* ===== 客人用公開頁（/c/...）：與網站同一套深藍＋芥末黃 ===== */
+.linkbox { background: #fff; border: 1px solid var(--spot); padding: 22px 24px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; box-shadow: 0 18px 40px rgba(19,25,54,.10); border-left: 6px solid var(--mustard); }
+.linkbox-url { font: 400 15px "Poppins", "Noto Sans TC", sans-serif; color: var(--spot); word-break: break-all; }
+.linkbox-act { display: flex; gap: 10px; }
+.cl { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--spot); font-family: "Noto Sans TC", sans-serif; }
+.cl-top { display: flex; align-items: center; gap: 12px; padding: 14px max(5vw, 18px); border-bottom: 1px solid var(--spot); background: var(--paper); }
+.cl-logo { font: 800 26px/1 "Bodoni Moda", serif; color: var(--spot); }
+.cl-brand b { display: block; font: 500 12px "Poppins", "Noto Sans TC", sans-serif; letter-spacing: .3em; }
+.cl-brand small { font: 500 10px "Poppins", sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--mute); }
+.cl-hero { background: var(--spot); color: #fff; padding: 46px 18px 90px; text-align: center; position: relative; }
+.cl-hero::after { content: ""; position: absolute; right: 0; bottom: -40px; width: 46%; height: 120px; background: var(--mustard); z-index: 0; }
+.cl-hero-in { position: relative; z-index: 1; }
+.cl-hero h1 { font: 600 clamp(42px, 9vw, 72px)/1.05 "Bodoni Moda", "Noto Serif TC", serif; margin: 10px 0 8px; color: #fff; -webkit-text-fill-color: #fff; letter-spacing: .02em; }
+.cl-hero p { margin: 0; letter-spacing: .3em; color: #c9cde0; font-size: 14px; }
+.cl-k { font: 500 11px "Poppins", sans-serif; letter-spacing: .4em; text-transform: uppercase; }
+.cl-hero .cl-k { color: var(--mustard); }
+.cl-main { width: 100%; max-width: 720px; margin: -50px auto 0; padding: 0 16px 40px; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px; }
+.cl-card { background: #fff; border: 1px solid var(--spot); padding: 26px 26px 28px; box-shadow: 0 30px 60px rgba(19,25,54,.16); }
+.cl-step { display: flex; align-items: center; gap: 12px; font: 500 18px "Noto Serif TC", serif; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--spot); }
+.cl-step span { width: 30px; height: 30px; display: grid; place-items: center; background: var(--spot); color: #fff; font: 500 14px "Poppins", sans-serif; }
+.cl-l { display: block; font-size: 13px; color: var(--mute); margin: 12px 0 6px; letter-spacing: .05em; }
+.cl input, .cl select { width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--spot); background: transparent; padding: 10px 2px; font: 400 17px "Poppins", "Noto Sans TC", sans-serif; color: var(--spot); border-radius: 0; outline: none; }
+.cl input:focus, .cl select:focus { border-bottom: 2px solid var(--mustard); }
+.cl-pens { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.cl-pens button { border: 1px solid var(--spot); background: #fff; color: var(--spot); padding: 10px 0; font: 500 13px "Poppins", sans-serif; cursor: pointer; }
+.cl-pens button.on { background: var(--spot); color: #fff; box-shadow: inset 0 -4px 0 var(--mustard); }
+.cl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cl-result { margin-top: 22px; background: var(--alt); border-left: 6px solid var(--mustard); padding: 18px 20px; }
+.cl-result.warn { border-left-color: #b3261e; }
+.cl-big { font: 600 46px/1 "Bodoni Moda", serif; color: var(--spot); }
+.cl-big small { font: 400 16px "Noto Sans TC", sans-serif; }
+.cl-sub { font-size: 14px; color: var(--mute); margin-top: 6px; }
+.cl-alert { margin-top: 10px; color: #b3261e; font-size: 14px; }
+.cl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.cl-grid .full { grid-column: 1 / -1; }
+.cl-btn { display: inline-flex; justify-content: center; align-items: center; width: 100%; margin-top: 22px; padding: 15px; background: var(--spot); color: #fff; border: 1px solid var(--spot); font: 500 15px "Noto Sans TC", sans-serif; letter-spacing: .2em; cursor: pointer; text-decoration: none; box-sizing: border-box; }
+.cl-btn:hover { background: #0b0f24; }
+.cl-btn.line { background: #06c755; border-color: #06c755; }
+.cl-btn.ghost { background: #fff; color: var(--spot); }
+.cl-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cl-empty { color: var(--mute); font-size: 14px; margin: 4px 0 0; }
+.cl-table { overflow-x: auto; }
+.cl-table table { width: 100%; border-collapse: collapse; font-size: 14px; font-family: "Poppins", "Noto Sans TC", sans-serif; }
+.cl-table th { text-align: left; font-weight: 500; font-size: 12px; color: var(--mute); border-bottom: 1px solid var(--spot); padding: 6px 6px; white-space: nowrap; }
+.cl-table td { border-bottom: 1px solid #e3e0d8; padding: 9px 6px; white-space: nowrap; }
+.cl-del { border: 0; background: none; color: var(--mute); font-size: 18px; cursor: pointer; }
+.cl-notes { padding: 6px 4px; }
+.cl-notes ul { margin: 10px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.9; color: var(--mute); }
+.cl-foot { margin-top: auto; border-top: 1px solid var(--spot); padding: 22px max(5vw, 18px); font-size: 12px; letter-spacing: .08em; color: var(--mute); }
+@media (max-width: 560px) { .cl-pens { grid-template-columns: repeat(3, 1fr); } .cl-card { padding: 22px 18px; } .cl-two { gap: 12px; } }
+.cl-actions .cl-btn { letter-spacing: .08em; padding: 15px 8px; }
